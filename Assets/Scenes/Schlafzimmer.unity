@@ -591,6 +591,10 @@ PrefabInstance:
       propertyPath: radius
       value: 200
       objectReference: {fileID: 0}
+    - target: {fileID: 1145213959015420454, guid: f785219278955e541aacc449c1b911a3, type: 3}
+      propertyPath: requiredFlag
+      value: Smartphone
+      objectReference: {fileID: 0}
     - target: {fileID: 4396874763894784276, guid: f785219278955e541aacc449c1b911a3, type: 3}
       propertyPath: m_ReferencePixelsPerUnit
       value: 100
@@ -1239,7 +1243,7 @@ GameObject:
   - component: {fileID: 2009411647}
   - component: {fileID: 2009411650}
   m_Layer: 5
-  m_Name: Button
+  m_Name: Handy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1367,7 +1371,8 @@ MonoBehaviour:
   requiredItem: {fileID: 0}
   consumeRequiredItem: 0
   successMessage: 
-  setFlags: []
+  setFlags:
+  - Smartphone
   giveItem: {fileID: 0}
   loadScene: 
   onSuccess:

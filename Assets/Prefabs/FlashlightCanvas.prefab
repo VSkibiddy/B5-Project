@@ -191,6 +191,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9cfb794f8df2dd4585535dc0f794bc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShowIfHasKey
+  requiredFlag: 
   radius: 150
   softness: 0.5
   darkness: 0.99
