@@ -7,6 +7,10 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Image))]
 public class FlashlightOverlay : MonoBehaviour
 {
+    [Header("Freischaltung")]
+    [Tooltip("Name des GameState-Flags, das gesetzt sein muss (leer lassen = Licht sofort an)")]
+    public string requiredFlag = "taschenlampe";
+
     [Header("Lichtkegel")]
     public float radius = 350f;                 // Radius des Lichts (in Canvas-Einheiten)
     [Range(0.05f, 1f)] public float softness = 0.6f;   // 0.05 = harte Kante, 1 = sehr weich
@@ -19,6 +23,8 @@ public class FlashlightOverlay : MonoBehaviour
 
     RectTransform rt;
     RectTransform canvasRect;
+    Image img;
+    Sprite lightSprite;
 
     void Awake()
     {
@@ -28,14 +34,17 @@ public class FlashlightOverlay : MonoBehaviour
         rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
         rt.sizeDelta = new Vector2(coverSize, coverSize);
 
-        Image img = GetComponent<Image>();
-        img.sprite = BuildSprite();
-        img.color = Color.white;
+        img = GetComponent<Image>();
         img.raycastTarget = false;   // WICHTIG: Klicks sollen durchgehen
+        lightSprite = BuildSprite();
+
+        UpdateLightState();
     }
 
     void Update()
     {
+        if (!UpdateLightState()) return;
+
         Vector2 screenPos = GetMousePosition();
 
         // Bildschirmposition -> Position im Canvas (Screen Space - Overlay)
@@ -47,6 +56,27 @@ public class FlashlightOverlay : MonoBehaviour
 
         float f = 1f + (Mathf.PerlinNoise(Time.time * 6f, 0f) - 0.5f) * 2f * flicker;
         rt.localScale = new Vector3(f, f, 1f);
+    }
+
+    bool UpdateLightState()
+    {
+        bool hasFlashlight = string.IsNullOrEmpty(requiredFlag) || GameState.Has(requiredFlag);
+
+        if (hasFlashlight)
+        {
+            if (img.sprite != lightSprite)
+            {
+                img.sprite = lightSprite;
+                img.color = Color.white;
+            }
+            return true;
+        }
+
+        if (img.sprite != null) img.sprite = null;
+        img.color = new Color(0f, 0f, 0f, darkness);
+        rt.anchoredPosition = Vector2.zero;
+        rt.localScale = Vector3.one;
+        return false;
     }
 
     static Vector2 GetMousePosition()

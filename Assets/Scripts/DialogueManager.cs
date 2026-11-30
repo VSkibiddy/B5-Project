@@ -1,5 +1,6 @@
 using UnityEngine;
 using Yarn.Unity;
+using UnityEngine.SceneManagement;
 
 /// <summary>
 /// Verbindet Yarn Spinner mit dem GameState.
@@ -9,7 +10,6 @@ using Yarn.Unity;
 /// </summary>
 public class DialogueManager : MonoBehaviour
 {
-    [Tooltip("Leer lassen: wird automatisch in der Szene gesucht")]
     public DialogueRunner runner;
 
     // Wird von Yarn einmalig fürs ganze Projekt registriert, nicht pro Szene.
@@ -31,6 +31,8 @@ public class DialogueManager : MonoBehaviour
 
         if (runner == null)
             Debug.LogError("[DialogueManager] Kein DialogueRunner in der Szene. Dialogue System hinzufügen!");
+
+        runner.AddCommandHandler<string>("loadscene", sceneName => SceneManager.LoadScene(sceneName));
     }
 
     public void StartNode(string nodeName)

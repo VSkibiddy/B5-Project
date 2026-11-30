@@ -3,12 +3,8 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Yarn.Unity;
 
-/// <summary>
-/// Generisches klickbares Objekt. Legt man auf ein UI-Objekt mit Button.
-/// Prüft Bedingungen (Flags, Item) und führt dann Aktionen aus
-/// (Item geben, Flags setzen, Nachricht, Szene laden, eigene Events).
-/// </summary>
 public class Interactable : MonoBehaviour
 {
     [Header("Sichtbarkeit (wird beim Laden der Szene geprüft)")]
@@ -35,17 +31,15 @@ public class Interactable : MonoBehaviour
     [TextArea] public string successMessage;
     public string[] setFlags;
     public ItemData giveItem;
-    [Tooltip("Optional: Szene, die danach geladen wird")]
     public string loadScene;
     public UnityEvent onSuccess;
+    public string startYarnNode;
 
     [Header("Bei Misserfolg")]
     [TextArea] public string failMessage = "Das geht gerade nicht.";
     public UnityEvent onFail;
+    public string failYarnNode;
 
-    /// <summary>
-    /// Später abonniert die Dialogbox dieses Event. Bis dahin landet alles in der Console.
-    /// </summary>
     public static event Action<string> OnMessage;
 
     string Id => string.IsNullOrEmpty(uniqueId)
@@ -84,6 +78,7 @@ public class Interactable : MonoBehaviour
         {
             Say(failMessage);
             onFail?.Invoke();
+            StartYarn(failYarnNode);
             return;
         }
 
@@ -99,9 +94,18 @@ public class Interactable : MonoBehaviour
         Say(successMessage);
         onSuccess?.Invoke();
 
+        StartYarn(startYarnNode);
+
         if (hideAfterUse) gameObject.SetActive(false);
 
         if (!string.IsNullOrEmpty(loadScene)) SceneManager.LoadScene(loadScene);
+    }
+
+    static void StartYarn(string nodeName)
+    {
+        if (string.IsNullOrWhiteSpace(nodeName)) return;
+        var runner = FindFirstObjectByType<DialogueRunner>();
+        if (runner != null) runner.StartDialogue(nodeName);
     }
 
     static void Say(string msg)

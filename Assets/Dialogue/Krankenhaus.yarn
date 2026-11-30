@@ -1,0 +1,7 @@
+﻿title: Intro
+---
+Arzt: Es Tut mir Leid...
+Arzt: Sie hat es leider nicht geschafft...
+<<wait 0.5>>
+<<fade_load "Schlafzimmer">> 
+===
