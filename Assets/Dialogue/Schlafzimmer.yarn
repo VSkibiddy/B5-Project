@@ -1,0 +1,20 @@
+﻿title: Schlafzimmer1
+---
+Du: Was war das für ein Traum und warum ist es so kalt?
+Du: Ich sollte meine Medikamente nehmen.
+===
+
+
+title: Schlafzimmer2
+---
+Du: Mein Handy hat nicht geladen?
+Frau: AHHHHHHHHHHHH!
+Du: Das kam von draußen. Ich sollte nachgucken gehen.
+<<setflag "hatLicht">>
+===
+
+
+title: Schlafzimmer3
+---
+Du: Vielleicht sollte ich erstmal meine Medikamente nehmen.
+===

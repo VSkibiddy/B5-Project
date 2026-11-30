@@ -1,0 +1,10 @@
+﻿title: Pillen
+---
+Du: Jetzt Fühle ich mich besser
+<<setflag "nahmPillen">>
+===
+
+title: NichtPillen
+---
+Du: Sind das die richtigen Medikamente? Ich sehe nichts.
+===
