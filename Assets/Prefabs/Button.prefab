@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4462423483940547310}
   - component: {fileID: 8920028194319868742}
   - component: {fileID: 3778081142386120945}
+  - component: {fileID: 4027758809510830118}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -85,10 +86,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 65.62694, y: -351.48575}
-      - {x: 146.46355, y: -356.55426}
-      - {x: 147.98848, y: -102.24533}
-      - {x: 95.529816, y: -91.9689}
+    - - {x: 10.533432, y: -375.0973}
+      - {x: 145.58907, y: -335.56625}
+      - {x: 143.61595, y: -278.45712}
+      - {x: 5.4563217, y: -314.9665}
   m_UseDelaunayMesh: 1
 --- !u!114 &4462423483940547310
 MonoBehaviour:
@@ -134,7 +135,7 @@ MonoBehaviour:
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 0}
-    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 1, g: 1, b: 1, a: 0.47058824}
     m_PressedColor: {r: 1, g: 1, b: 1, a: 0.54901963}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
@@ -155,19 +156,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4462423483940547310}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
-        m_MethodName: LoadScene
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: Keller
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!222 &3778081142386120945
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -176,3 +165,48 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8364533075347650304}
   m_CullTransparentMesh: 1
+--- !u!114 &4027758809510830118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8364533075347650304}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67f46fedf1b55d84485f371b5410e15d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+  showOnlyIfFlags: []
+  hideIfFlags: []
+  hideAfterUse: 0
+  uniqueId: 
+  requiredFlags: []
+  forbiddenFlags: []
+  requiredItem: {fileID: 0}
+  consumeRequiredItem: 0
+  successMessage: 
+  setFlags: []
+  giveItem: {fileID: 0}
+  loadScene: TablettenSchublade
+  onSuccess:
+    m_PersistentCalls:
+      m_Calls: []
+  startYarnNode: 
+  failMessage: 
+  onFail:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  failYarnNode: 

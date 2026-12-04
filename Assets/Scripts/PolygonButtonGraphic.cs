@@ -1,16 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>
-/// Klickfläche in beliebiger Polygonform für UI-Buttons.
-/// - Die Form wird mit einem PolygonCollider2D festgelegt (Eckpunkte im Scene-Fenster ziehen).
-/// - Geklickt und gehovert wird nur INNERHALB des Polygons.
-/// - Gezeichnet wird nur der RAND des Polygons, mit weichen (geglätteten) Kanten
-///   (Farbe über Button "Color Tint" steuern).
-///
-/// Wichtig: Das Polygon muss innerhalb des Rechtecks (Rect Transform) dieses Objekts liegen.
-/// Am einfachsten: Rect Transform auf stretch/stretch (alle Abstände 0) unter dem Background.
-/// </summary>
+
 [ExecuteAlways]
 [RequireComponent(typeof(PolygonCollider2D))]
 public class PolygonButtonGraphic : MaskableGraphic, ICanvasRaycastFilter
@@ -20,6 +11,9 @@ public class PolygonButtonGraphic : MaskableGraphic, ICanvasRaycastFilter
 
     [Tooltip("Weicher Rand in Pixeln. 2-3 = glatte Kanten, 10-15 = sichtbares Leuchten")]
     public float feather = 3f;
+
+    [Tooltip("Kanten, die NICHT gezeichnet werden. Kante 0 = Punkt 0 bis Punkt 1, Kante 1 = Punkt 1 bis Punkt 2, ... die letzte Kante geht zurück zu Punkt 0.")]
+    public int[] hiddenEdges;
 
     PolygonCollider2D _poly;
 
@@ -55,10 +49,7 @@ public class PolygonButtonGraphic : MaskableGraphic, ICanvasRaycastFilter
         if (!Application.isPlaying) SetVerticesDirty();
     }
 
-    // ---------- Zeichnen (nur der Rand, mit weichen Kanten) ----------
-    // Pro Eckpunkt werden 4 Vertices erzeugt: außen (transparent), Linie, Linie, außen (transparent).
-    // Der Verlauf von voll sichtbar nach transparent glättet die Kante (und erzeugt bei großem
-    // "feather" ein Leuchten). Ecken werden mit einer Gehrung (Miter) sauber verbunden.
+
     protected override void OnPopulateMesh(VertexHelper vh)
     {
         vh.Clear();
@@ -107,6 +98,8 @@ public class PolygonButtonGraphic : MaskableGraphic, ICanvasRaycastFilter
             // Bänder zwischen aufeinanderfolgenden Eckpunkten (3 Streifen: weich, Linie, weich)
             for (int i = 0; i < n; i++)
             {
+                if (path == 0 && IsHidden(i)) continue; // versteckte Kante nicht zeichnen
+
                 int a = start + i * 4;
                 int b = start + ((i + 1) % n) * 4;
                 for (int k = 0; k < 3; k++)
@@ -116,6 +109,17 @@ public class PolygonButtonGraphic : MaskableGraphic, ICanvasRaycastFilter
                 }
             }
         }
+    }
+
+    // Prüft, ob eine Kante in der Liste "hiddenEdges" steht
+    bool IsHidden(int edge)
+    {
+        if (hiddenEdges == null) return false;
+        for (int k = 0; k < hiddenEdges.Length; k++)
+        {
+            if (hiddenEdges[k] == edge) return true;
+        }
+        return false;
     }
 
     static void AddVert(VertexHelper vh, Vector2 pos, Color32 col)
