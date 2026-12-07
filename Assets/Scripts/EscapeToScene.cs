@@ -7,6 +7,8 @@ using UnityEngine.InputSystem;
 public class EscapeToScene : MonoBehaviour
 {
     public string sceneName = "Room";
+    [Tooltip("An = zurück zur letzten Szene (sceneName nur als Ersatz)")]
+    public bool backToPrevious;
 
     void Update()
     {
@@ -15,6 +17,8 @@ public class EscapeToScene : MonoBehaviour
             MapPanel.Instance.Close();
         else if (InventoryUI.IsOpen)
             InventoryUI.Instance.Close();
+        else if (backToPrevious && !string.IsNullOrEmpty(SceneLoader.PreviousScene))
+            SceneManager.LoadScene(SceneLoader.PreviousScene);
         else
             SceneManager.LoadScene(sceneName);
     }
