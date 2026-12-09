@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Schlafzimmer.unity
     guid: 6e16a52d25db8c844a981d4132b66732
   - enabled: 1
-    path: Assets/Scenes/TablettenSchublade.unity
+    path: Assets/Scenes/Schlafzimmerschublade.unity
     guid: 5a086c10c1f78d945842e64abbaea828
   - enabled: 1
     path: Assets/Scenes/Treppenhaus.unity
@@ -32,4 +32,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TestScenes/Bahnhof.unity
     guid: 5fb041956698fb1498227d14805aaebc
+  - enabled: 1
+    path: Assets/Scenes/Tod.unity
+    guid: 22f2b96463fedce48b5bc1f12cc8b541
   m_configObjects: {}

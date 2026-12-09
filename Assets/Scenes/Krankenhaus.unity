@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -8114365206813273114, guid: faa1cd4ee0568f84aaba55d0b2c9d01f, type: 3}
+  m_Sprite: {fileID: -8114365206813273114, guid: 02afed5ee2a23ae41adef9b1f4ad9f00, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -642,8 +642,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.0047607, y: -0.0018158}
-  m_SizeDelta: {x: 2003.6, y: 1034.9}
+  m_AnchoredPosition: {x: 0.00020245, y: -3.2432}
+  m_SizeDelta: {x: 2029.1, y: 1028.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1768576156
 MonoBehaviour:
@@ -809,9 +809,21 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6568749179916648763, guid: dc4582a1a41f0f14b9640325e96324ea, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6568749180587277584, guid: dc4582a1a41f0f14b9640325e96324ea, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6568749180587277599, guid: dc4582a1a41f0f14b9640325e96324ea, type: 3}
+      propertyPath: autoAdvance
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6568749180587277599, guid: dc4582a1a41f0f14b9640325e96324ea, type: 3}
+      propertyPath: autoAdvanceDelay
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6568749181250916038, guid: dc4582a1a41f0f14b9640325e96324ea, type: 3}
       propertyPath: m_AnchorMax.y
@@ -838,7 +850,8 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 853584419468549639, guid: dc4582a1a41f0f14b9640325e96324ea, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dc4582a1a41f0f14b9640325e96324ea, type: 3}

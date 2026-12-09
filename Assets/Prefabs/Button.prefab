@@ -188,7 +188,7 @@ MonoBehaviour:
   successMessage: 
   setFlags: []
   giveItem: {fileID: 0}
-  loadScene: TablettenSchublade
+  loadScene: Schlafzimmerschublade
   onSuccess:
     m_PersistentCalls:
       m_Calls: []

@@ -1,7 +1,7 @@
-﻿title: Pillen
+﻿title: Zucker
 ---
 Du: Jetzt Fühle ich mich besser
-<<setflag "nahmPillen">>
+<<setflag "nahmZucker">>
 ===
 
 title: NichtPillen
